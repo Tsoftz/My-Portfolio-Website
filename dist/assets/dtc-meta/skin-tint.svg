@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
+<rect width="1080" height="1350" fill="#dad0bd"/><rect x="540" y="0" width="540" height="1350" fill="#baa67e"/>
+<text x="70" y="110" fill="#27251f" font-family="Arial,sans-serif" font-size="28" letter-spacing="8">SECOND SKIN</text>
+<text x="70" y="295" fill="#27251f" font-family="Georgia,serif" font-size="118">Your skin.</text><text x="70" y="410" fill="#27251f" font-family="Georgia,serif" font-size="118" font-style="italic">Just brighter.</text>
+<g transform="translate(595 210)"><ellipse cx="240" cy="650" rx="200" ry="430" fill="#f4d2b8"/><ellipse cx="240" cy="280" rx="155" ry="190" fill="#8c5b46"/><ellipse cx="240" cy="265" rx="135" ry="165" fill="#c88762"/><path d="M105 260 Q240 350 375 260 Q360 520 240 560 Q120 520 105 260" fill="#c88762"/><circle cx="180" cy="260" r="12" fill="#34241f"/><circle cx="300" cy="260" r="12" fill="#34241f"/><path d="M190 360 Q240 390 290 360" fill="none" stroke="#8c4d4b" stroke-width="12" stroke-linecap="round"/></g>
+<rect x="70" y="1010" width="410" height="130" rx="65" fill="#27251f"/><text x="275" y="1088" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="36" font-weight="700">FIND YOUR SHADE</text>
+<text x="70" y="1260" fill="#27251f" font-family="Arial,sans-serif" font-size="24">LIGHTWEIGHT · BUILDABLE · BREATHABLE</text>
+</svg>

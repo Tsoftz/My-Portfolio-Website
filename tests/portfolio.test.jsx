@@ -72,6 +72,11 @@ describe('React portfolio interactions',()=>{
  it('preserves the latest Koonei dates',()=>{
   render(<App/>);expect(screen.getByText('2024–2026')).toBeTruthy();
  });
+ it('orders selected experience from most recent to oldest',()=>{
+  render(<App/>);
+  const companies=[...document.querySelectorAll('#about .experience-row h3')].map(item=>item.textContent);
+  expect(companies).toEqual(['Oasis Management Technologies','Koonei','Mind Colony','Utopia Interactive Design & Dev.','Dieupresmoi Designs']);
+ });
 });
 
 it('supports keyboard navigation in project walkthroughs',()=>{

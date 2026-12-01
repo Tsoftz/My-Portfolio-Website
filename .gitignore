@@ -1,0 +1,6 @@
+node_modules/
+.sites-runtime/
+.sites-metrics/
+coverage/
+*.log
+.DS_Store

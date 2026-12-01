@@ -8,7 +8,8 @@ import {applyRevealEntry} from '../src/hooks/useMotion';
 
 describe('Collection integrity',()=>{
  it('retains all original content and exact folder subcategories',()=>{
-  expect(designs).toHaveLength(575);expect(designs.reduce((n,p)=>n+(p.pages?.length||0),0)).toBe(235);
+  expect(designs).toHaveLength(581);expect(designs.reduce((n,p)=>n+(p.pages?.length||0),0)).toBe(235);
+  expect(filterDesigns(designs,'DTC Meta Ads','All collections','')).toHaveLength(6);
   expect(filterDesigns(designs,'Meta / Google Ads Creatives','SaaS Pmax Google ads','')).toHaveLength(128);
   expect(filterDesigns(designs,'All work','All collections','Black Caviar')).toHaveLength(28);
   expect(filterDesigns(designs,'Newsletter Design','All collections','')).toHaveLength(0);
@@ -44,8 +45,8 @@ describe('React portfolio interactions',()=>{
   fireEvent.click(screen.getByRole('button',{name:'Go to collection page 1'}));expect(cards()[0].getAttribute('aria-label')).toBe(first);
  });
  it('resets pagination for search, discipline and subcollection changes',()=>{
-  render(<App/>);fireEvent.click(screen.getByRole('button',{name:'Go to collection page 48'}));
-  expect(screen.getByText('Showing 565–575 of 575 design entries · Page 48 of 48')).toBeTruthy();
+  render(<App/>);fireEvent.click(screen.getByRole('button',{name:'Go to collection page 49'}));
+  expect(screen.getByText('Showing 577–581 of 581 design entries · Page 49 of 49')).toBeTruthy();
   fireEvent.change(screen.getByRole('combobox',{name:'Browse by discipline'}),{target:{value:'Meta / Google Ads Creatives'}});
   expect(screen.getByText('Showing 1–12 of 460 design entries · Page 1 of 39')).toBeTruthy();
   fireEvent.click(screen.getByRole('button',{name:'Next collection page'}));fireEvent.click(screen.getByRole('button',{name:/SaaS Pmax Google ads/}));
@@ -61,7 +62,7 @@ describe('React portfolio interactions',()=>{
   const card=document.querySelector('#gallery .gallery-card');const label=card.getAttribute('aria-label');fireEvent.click(card);
   await waitFor(()=>expect(document.querySelector('dialog')).toBeTruthy());fireEvent.click(screen.getByRole('button',{name:'Close design'}));
   await waitFor(()=>expect(document.querySelector('dialog')).toBeNull());
-  expect(screen.getByText('Showing 13–24 of 575 design entries · Page 2 of 48')).toBeTruthy();expect(document.querySelector('#gallery .gallery-card').getAttribute('aria-label')).toBe(label);
+  expect(screen.getByText('Showing 13–24 of 581 design entries · Page 2 of 49')).toBeTruthy();expect(document.querySelector('#gallery .gallery-card').getAttribute('aria-label')).toBe(label);
  });
  it('opens a deep-linked document, advances pages and closes',async()=>{
   history.replaceState(null,'','#design/drive-1JAouwUWe03hB0QqUGdfXPWtDMuaNu215/page/2');render(<App/>);

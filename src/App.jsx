@@ -3,6 +3,7 @@ import Header from './components/Header';
 import {Hero,FeaturedWork,About,Contact,Footer} from './components/Sections';
 import Gallery,{filterDesigns} from './components/Gallery';
 import CreativeLab from './components/CreativeLab';
+import DtcMetaAds from './components/DtcMetaAds';
 import ProjectDetail from './components/ProjectDetail';
 import DesignViewer from './components/DesignViewer';
 import designs from './data/designs.json';
@@ -25,6 +26,7 @@ export default function App(){
     if(hash.startsWith('#design/'))return;
     if(skipScroll.current){skipScroll.current=false;return;}
     if(hash==='#category/ads'){setCategory('Meta / Google Ads Creatives');setSubcategory('All collections');setQuery('');setGalleryPage(1);}
+    if(hash==='#category/dtc'){setCategory('DTC Meta Ads');setSubcategory('All collections');setQuery('');setGalleryPage(1);}
     document.title=project?project.name+' — Anthony Chiaka':'Anthony Chiaka — Product & UI/UX Designer';
     const frame=requestAnimationFrame(()=>{if(project)window.scrollTo({top:0,behavior:'instant'});else document.getElementById(hash==='#category/ads'?'collection':hash.slice(1))?.scrollIntoView({behavior:reduced?'instant':'smooth',block:'start'});});return()=>cancelAnimationFrame(frame);
   },[hash,project,reduced]);
@@ -35,5 +37,5 @@ export default function App(){
   const close=useCallback(()=>{skipScroll.current=true;history.replaceState(null,'',returnHash.current);setHash(returnHash.current);setBaseHash(returnHash.current);},[]);
   const setPage=useCallback(index=>{const next=`#design/${design.id}/page/${index+1}`;history.replaceState(null,'',next);setHash(next);},[design?.id]);
   const advance=useCallback(delta=>{const i=peers.findIndex(x=>x.id===design.id);const next='#design/'+peers[(i+delta+peers.length)%peers.length].id;history.replaceState(null,'',next);setHash(next);},[peers,design?.id]);
-  return <><Header/><main id="main"><div id="homeView" hidden={!!project}><Hero onOpen={open}/><FeaturedWork onOpen={open}/><Gallery {...{category,setCategory,subcategory,setSubcategory,query,setQuery,galleryPage,setGalleryPage,reduced}} onOpen={open}/><CreativeLab/><About/><Contact onCopyEmail={()=>copy('c.anthonybucci@gmail.com','Email address copied')}/></div>{project&&<ProjectDetail key={project.name} project={project} onOpen={open} reduced={reduced}/>}</main><Footer/>{design&&<DesignViewer design={design} pageIndex={pageIndex} peers={peers} onPage={setPage} onAdvance={advance} onClose={close} onCopy={()=>copy(window.location.href,'Design link copied')} reduced={reduced}/>}<div className={`toast ${toast?'show':''}`} role="status" aria-live="polite">{toast}</div>{hash.startsWith('#design/')&&!design&&<div className="missing-design" role="status">This design link is unavailable. <a href="#collection">Browse the collection</a></div>}</>;
+  return <><Header/><main id="main"><div id="homeView" hidden={!!project}><Hero onOpen={open}/><FeaturedWork onOpen={open}/><DtcMetaAds onOpen={open}/><Gallery {...{category,setCategory,subcategory,setSubcategory,query,setQuery,galleryPage,setGalleryPage,reduced}} onOpen={open}/><CreativeLab/><About/><Contact onCopyEmail={()=>copy('c.anthonybucci@gmail.com','Email address copied')}/></div>{project&&<ProjectDetail key={project.name} project={project} onOpen={open} reduced={reduced}/>}</main><Footer/>{design&&<DesignViewer design={design} pageIndex={pageIndex} peers={peers} onPage={setPage} onAdvance={advance} onClose={close} onCopy={()=>copy(window.location.href,'Design link copied')} reduced={reduced}/>}<div className={`toast ${toast?'show':''}`} role="status" aria-live="polite">{toast}</div>{hash.startsWith('#design/')&&!design&&<div className="missing-design" role="status">This design link is unavailable. <a href="#collection">Browse the collection</a></div>}</>;
 }

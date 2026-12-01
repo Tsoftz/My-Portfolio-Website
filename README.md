@@ -28,8 +28,8 @@ No environment variables, external image servers, API keys, databases, or paid a
 
 ## Included content
 
-- 575 design entries, preserving the full current portfolio.
-- 459 Drive campaign images, 15 documents with all 235 pages, 73 earlier portfolio boards, and 28 retained Figma designs.
+- 581 design entries, preserving the full current portfolio.
+- 459 Drive campaign images, six original DTC beauty mockups, 15 documents with all 235 pages, 73 earlier portfolio boards, and 28 retained Figma designs.
 - Category and subcategory filtering, search, 12-design pagination with numbered pages and Previous/Next controls, individual image views, document paging, source links, and shareable design URLs.
 - Four project walkthroughs, responsive homepage, AI workflow section, résumé and contact links.
 - Koonei experience dated **2024–2026**.
